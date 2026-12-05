@@ -9,7 +9,7 @@ using System.Xml.Linq;
 
 namespace Clean_arch.Domain.Products
 {
-    public class Product
+    public class Product : AggregateRoot
     {
         public Guid Id { get; private set; }
         public string Name { get; private set; }
@@ -17,7 +17,7 @@ namespace Clean_arch.Domain.Products
         public Money Price { get; private set; }
         public ICollection<ProductImages> Images { get; private set; }
 
-        public Product(string name, string description, Money price)
+        public Product(string name, string description, Money price) : base(DateTime.UtcNow)
         {
             Gaurd(name,description);
             Name = name;

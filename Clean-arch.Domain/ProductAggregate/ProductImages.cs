@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Clean_arch.Domain.Shared;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,9 +7,9 @@ using System.Threading.Tasks;
 
 namespace Clean_arch.Domain.ProductAggregate
 {
-    public class ProductImages
+    public class ProductImages : BaseEntity
     {
-        public ProductImages(Guid productId, string imageName)
+        public ProductImages(Guid productId, string imageName) : base(DateTime.UtcNow)
         {
             if (string.IsNullOrWhiteSpace(imageName))
                 throw new Exception("Image is empty");

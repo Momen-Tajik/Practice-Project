@@ -1,52 +1,97 @@
-﻿using Clean_arch.Domain.OrderAggregate;
+﻿
+using Clean_arch.Domain.OrderAggregate;
+using Clean_arch.Domain.OrderAggregate.Events;
 using Clean_arch.Domain.OrderAggregate.Services;
 using Clean_arch.Domain.Shared;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Clean_arch.Domain.Orders
 {
-    public class Order
+    public class Order : AggregateRoot
     {
-        public long Id { get; private set; }
-        public Guid ProductId { get; private set; }
+        public long UserId { get; private set; }
+
         public int TotalItems { get; private set; }
-        public int TotalPrice;
+
+        public long TotalPrice { get; private set; }
+
         public bool IsFinally { get; private set; }
-        public DateTime FinallyDate { get; private set; }
+
+        public DateTime? FinallyDate { get; private set; }
+
         public ICollection<OrderItem> Items { get; private set; }
-        public Order( Guid productId,int count, Money price)
-        {
-            ProductId = productId;
 
+        public Order(long userId)
+            : base(DateTime.UtcNow)
+        {
+            UserId = userId;
         }
 
-        public void Finally() 
+        public void Finally()
         {
+            if (IsFinally)
+                throw new InvalidOperationException("Order is already finalized.");
+
             IsFinally = true;
-            FinallyDate = DateTime.Now;
+            FinallyDate = DateTime.UtcNow;
+
+            AddDomainEvent(new OrderFinalized(Id, UserId));
         }
 
-        public void AddItem(Guid productId, int count, Money price,IOrderDomainService orderService) 
+        public void AddItem(
+            Guid productId,
+            int count,
+            Money price,
+            IOrderDomainService orderService)
         {
-            if (orderService.IsProductNotExist(productId))
-                throw new Exception("sdffs");
-            if (Items.Any(p => p.ProductId == productId))
+            if (IsFinally)
+                throw new InvalidOperationException("Order is finalized.");
+
+            if (count <= 0)
+                throw new ArgumentException("Count must be greater than zero.");
+
+            if (orderService != null &&
+                orderService.IsProductNotExist(productId))
+            {
+                throw new Exception("Product does not exist.");
+            }
+
+            var existingItem = Items.FirstOrDefault(
+                p => p.ProductId == productId);
+
+            if (existingItem != null)
+            {
                 return;
-            Items.Add(new OrderItem(Id , count, productId,Money.FromToman(price.Value)));
-            TotalItems+=count;
+            }
+
+            var item = new OrderItem(
+                Id,
+                count,
+                productId,
+                Money.FromToman(price.Value));
+
+            Items.Add(item);
+
+            TotalItems += count;
+
+            TotalPrice += price.Value * count;
         }
 
         public void Remove(Guid productId)
         {
-            var product = Items.FirstOrDefault(p => p.ProductId == productId);
-            if (product == null)
-                throw new Exception("sdsd");
-            TotalItems -= Items.Count;
+            if (IsFinally)
+                throw new InvalidOperationException("Order is finalized.");
+
+            var item = Items.FirstOrDefault(
+                p => p.ProductId == productId);
+
+            if (item == null)
+                throw new Exception("Product not found in order.");
+
+            TotalItems -= item.Count;
+
+            TotalPrice -= item.Price.Value * item.Count;
+
+            Items.Remove(item);
         }
     }
 }

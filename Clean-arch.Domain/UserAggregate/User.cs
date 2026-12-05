@@ -1,11 +1,14 @@
 ﻿
 using Clean_arch.Domain.Shared;
+using Clean_arch.Domain.UserAggregate.Events;
 
 namespace Clean_arch.Domain.Users;
 
-public class User
+public class User : AggregateRoot
 {
     public Guid Id { get; private set; }
+
+    public string Email { get; private set; }
 
     public string Name { get; private set; }
 
@@ -16,12 +19,14 @@ public class User
     public User(
         string name,
         string family,
-        PhoneNumber phoneNumber)
+        PhoneNumber phoneNumber,
+        string email) : base(DateTime.UtcNow)
     {
         Id = Guid.NewGuid();
 
         ChangeName(name, family);
         ChangePhoneNumber(phoneNumber);
+        Email = email;
     }
 
     public void ChangeName(string name, string family)
@@ -41,5 +46,12 @@ public class User
         ArgumentNullException.ThrowIfNull(phoneNumber);
 
         PhoneNumber = phoneNumber;
+    }
+
+    public static User RegisterUser(string email)
+    {
+        var user = new User("", "", null, email);
+        user.AddDomainEvent(new UserRegistered(user.Id, email));
+        return user;
     }
 }
