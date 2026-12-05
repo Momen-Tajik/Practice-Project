@@ -17,5 +17,7 @@ namespace Clean_arch.Domain.Products.Repository
         void Delete(Guid productId);
         void SaveChanges();
 
+        bool IsProductExist(Guid Id);
+
     }
 }

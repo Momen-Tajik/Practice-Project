@@ -37,6 +37,11 @@ namespace Clean_arch.Infrastructure.Persistent.Memory.Products
             return _context.Products.FirstOrDefault(p => p.Id == productId);
         }
 
+        public bool IsProductExist(Guid Id)
+        {
+            return _context.Products.Any(p => p.Id == Id);
+        }
+
         public void SaveChanges()
         {
             //

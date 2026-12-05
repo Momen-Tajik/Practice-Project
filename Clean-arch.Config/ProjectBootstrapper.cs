@@ -1,6 +1,8 @@
 ﻿using Clean_arch.Application.Orders;
+using Clean_arch.Application.Orders.Services;
 using Clean_arch.Application.Products;
 using Clean_arch.Contracts;
+using Clean_arch.Domain.OrderAggregate.Services;
 using Clean_arch.Domain.Orders.Repository;
 using Clean_arch.Domain.Products.Repository;
 using Clean_arch.Infrastructure;
@@ -25,6 +27,7 @@ namespace Clean_arch.Config
             services.AddTransient<IOrderRepository,OrderRepository>();
             services.AddTransient<IProductServices,ProductServices>();
             services.AddTransient<IProductRepository,ProductRepository>();
+            services.AddTransient<IOrderDomainService, OrderDomainService>();
 
             services.AddScoped<ISmsService, SmsService>();
             services.AddSingleton<Context>();

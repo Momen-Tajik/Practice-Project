@@ -1,4 +1,5 @@
 ﻿using Clean_arch.Domain.OrderAggregate;
+using Clean_arch.Domain.OrderAggregate.Services;
 using Clean_arch.Domain.Shared;
 using System;
 using System.Collections.Generic;
@@ -30,8 +31,10 @@ namespace Clean_arch.Domain.Orders
             FinallyDate = DateTime.Now;
         }
 
-        public void AddItem(Guid productId, int count, Money price) 
+        public void AddItem(Guid productId, int count, Money price,IOrderDomainService orderService) 
         {
+            if (orderService.IsProductNotExist(productId))
+                throw new Exception("sdffs");
             if (Items.Any(p => p.ProductId == productId))
                 return;
             Items.Add(new OrderItem(Id , count, productId,Money.FromToman(price.Value)));
