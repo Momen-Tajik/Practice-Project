@@ -1,5 +1,6 @@
 ﻿using Clean_arch.Domain.ProductAggregate;
 using Clean_arch.Domain.Shared;
+using Clean_arch.Domain.Shared.Exceptions;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -49,10 +50,8 @@ namespace Clean_arch.Domain.Products
 
         private void Gaurd(string name, string description) 
         {
-            if (name == null)
-                throw new ArgumentNullException("title");
-            if (description == null)
-                throw new ArgumentNullException("description");
+            NullOrEmptyDomainDataException.CheckString(name,nameof(name));
+            NullOrEmptyDomainDataException.CheckString(description, nameof(description);
 
         }
     }
