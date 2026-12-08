@@ -24,6 +24,7 @@ namespace Clean_arch.Domain.Orders
             : base(DateTime.UtcNow)
         {
             UserId = userId;
+            Items = new List<OrderItem>();
         }
 
         public void Finally()

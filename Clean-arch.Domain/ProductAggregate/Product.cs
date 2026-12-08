@@ -51,7 +51,7 @@ namespace Clean_arch.Domain.Products
         private void Gaurd(string name, string description) 
         {
             NullOrEmptyDomainDataException.CheckString(name,nameof(name));
-            NullOrEmptyDomainDataException.CheckString(description, nameof(description);
+            NullOrEmptyDomainDataException.CheckString(description, nameof(description));
 
         }
     }

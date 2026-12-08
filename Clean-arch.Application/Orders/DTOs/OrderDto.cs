@@ -1,17 +1,20 @@
-﻿using Clean_arch.Domain.Shared;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿
+using Clean_arch.Domain.Shared;
 
-namespace Clean_arch.Application.Orders.DTOs
+public class OrderDto
 {
-    public class OrderDto
-    {
-        public long Id { get; set; }
-        public Guid ProductId { get; set; }
-        public int Count { get; set; }
-        public Money Price { get; set; }
-    }
+    public long Id { get; set; }
+    public long UserId { get; set; }
+    public int TotalItems { get; set; }
+    public long TotalPrice { get; set; }
+    public bool IsFinally { get; set; }
+
+    public List<OrderItemDto> Items { get; set; }
+}
+
+public class OrderItemDto
+{
+    public Guid ProductId { get; set; }
+    public int Count { get; set; }
+    public Money Price { get; set; }
 }
