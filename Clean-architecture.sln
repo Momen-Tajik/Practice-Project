@@ -23,9 +23,9 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{651B3E35-055
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{50A69D30-697D-49A5-9E74-2C913200F6B6}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Calculator", "Calculator\Calculator.csproj", "{3CE1FE43-97FA-49B9-B890-7EF605B9B37C}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Calculator", "Calculator\Calculator.csproj", "{3CE1FE43-97FA-49B9-B890-7EF605B9B37C}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Calculator.Tests.Unit", "Calculator.Tests.Unit\Calculator.Tests.Unit.csproj", "{444657AE-AC18-4C25-9935-B428985A956A}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Calculator.Tests.Unit", "Calculator.Tests.Unit\Calculator.Tests.Unit.csproj", "{444657AE-AC18-4C25-9935-B428985A956A}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

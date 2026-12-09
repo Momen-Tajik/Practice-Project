@@ -1,4 +1,5 @@
-﻿using FluentAssertions;
+﻿using Calculator.Tests.Unit.Class_Fixture;
+using FluentAssertions;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,14 +8,14 @@ using System.Threading.Tasks;
 
 namespace Calculator.Tests.Unit
 {
-    public class ComputingTests
+    public class ComputingTests : IClassFixture<ComputingClassFixture>
     {
+
         Computing computing;
 
-        public ComputingTests()
+        public ComputingTests(ComputingClassFixture c)
         {
-            computing = new();
-
+            computing = c.computing;
         }
 
         [Fact(DisplayName = "Example")]
