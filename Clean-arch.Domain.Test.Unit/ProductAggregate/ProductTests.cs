@@ -1,11 +1,10 @@
-
 using Clean_arch.Domain.Products;
 using Clean_arch.Domain.Shared;
 using Clean_arch.Domain.Shared.Exceptions;
 using Clean_arch.Domain.Test.Unit.Builders;
 using FluentAssertions;
 
-namespace Clean_arch.Domain.Test.Unit
+namespace Clean_arch.Domain.Test.Unit.ProductAggregate
 {
     public class ProductTests
     {

@@ -11,7 +11,7 @@ namespace Clean_arch.Domain.Products
         public string Name { get; private set; }
         public string Description { get; private set; }
         public Money Price { get; private set; }
-        public ICollection<ProductImages> Images { get; private set; }
+        public ICollection<ProductImage> Images { get; private set; }
 
         public Product(string name, string description, Money price)
             : base(DateTime.UtcNow)
@@ -23,12 +23,12 @@ namespace Clean_arch.Domain.Products
             Description = description;
             Price = price;
 
-            Images = new List<ProductImages>();
+            Images = new List<ProductImage>();
         }
 
         public void AddImage(string imageName)
         {
-            Images.Add(new ProductImages(Id, imageName));
+            Images.Add(new ProductImage(Id, imageName));
         }
 
         public void RemoveImage(long id)

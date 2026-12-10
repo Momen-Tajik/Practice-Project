@@ -25,6 +25,7 @@ public sealed class Money : BaseValueObject
     public static Money FromRial(long value)
         => new Money(value);
 
+    // Addition
     public static Money operator +(Money a, Money b)
     {
         ArgumentNullException.ThrowIfNull(a);
@@ -33,6 +34,7 @@ public sealed class Money : BaseValueObject
         return new Money(checked(a.RialValue + b.RialValue));
     }
 
+    // Subtraction
     public static Money operator -(Money a, Money b)
     {
         ArgumentNullException.ThrowIfNull(a);
@@ -41,53 +43,15 @@ public sealed class Money : BaseValueObject
         return new Money(checked(a.RialValue - b.RialValue));
     }
 
-    public static Money operator *(Money money, int multiplier)
+    // Multiplication
+    public static Money operator *(Money money, int count)
     {
         ArgumentNullException.ThrowIfNull(money);
 
-        return new Money(checked(money.RialValue * multiplier));
-    }
+        if (count < 0)
+            throw new ArgumentOutOfRangeException(nameof(count));
 
-    public static Money operator /(Money money, int divisor)
-    {
-        ArgumentNullException.ThrowIfNull(money);
-
-        if (divisor == 0)
-            throw new DivideByZeroException();
-
-        return new Money(money.RialValue / divisor);
-    }
-
-    public static bool operator >(Money a, Money b)
-    {
-        ArgumentNullException.ThrowIfNull(a);
-        ArgumentNullException.ThrowIfNull(b);
-
-        return a.RialValue > b.RialValue;
-    }
-
-    public static bool operator <(Money a, Money b)
-    {
-        ArgumentNullException.ThrowIfNull(a);
-        ArgumentNullException.ThrowIfNull(b);
-
-        return a.RialValue < b.RialValue;
-    }
-
-    public static bool operator >=(Money a, Money b)
-    {
-        ArgumentNullException.ThrowIfNull(a);
-        ArgumentNullException.ThrowIfNull(b);
-
-        return a.RialValue >= b.RialValue;
-    }
-
-    public static bool operator <=(Money a, Money b)
-    {
-        ArgumentNullException.ThrowIfNull(a);
-        ArgumentNullException.ThrowIfNull(b);
-
-        return a.RialValue <= b.RialValue;
+        return new Money(checked(money.RialValue * count));
     }
 
     public long ToToman() => RialValue / 10;
