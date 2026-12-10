@@ -68,13 +68,13 @@ namespace Clean_arch.Domain.Orders
                 Id,
                 count,
                 productId,
-                Money.FromToman(price.Value));
+                Money.FromToman(price.RialValue));
 
             Items.Add(item);
 
             TotalItems += count;
 
-            TotalPrice += price.Value * count;
+            TotalPrice += price.RialValue * count;
         }
 
         public void Remove(Guid productId)
@@ -90,7 +90,7 @@ namespace Clean_arch.Domain.Orders
 
             TotalItems -= item.Count;
 
-            TotalPrice -= item.Price.Value * item.Count;
+            TotalPrice -= item.Price.RialValue * item.Count;
 
             Items.Remove(item);
         }

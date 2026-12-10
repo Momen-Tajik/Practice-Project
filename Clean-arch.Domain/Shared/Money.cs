@@ -3,35 +3,34 @@ namespace Clean_arch.Domain.Shared;
 
 public sealed class Money : BaseValueObject
 {
-    public long Value { get; }
+    public long RialValue { get; }
 
-    private Money(long value)
+    public Money(long value)
     {
         if (value < 0)
-            throw new ArgumentOutOfRangeException(nameof(value));
+            throw new ArgumentOutOfRangeException(
+                nameof(value),
+                "Money cannot be negative.");
 
-        Value = value;
-    }
-
-    protected override IEnumerable<object?> GetEqualityComponents()
-    {
-        yield return Value;
+        RialValue = value;
     }
 
     public static Money Zero => new Money(0);
 
+    // Toman -> Rial
     public static Money FromToman(long value)
-        => new Money(value);
-
-    public static Money FromRial(long value)
         => new Money(checked(value * 10));
+
+    // Rial -> Rial
+    public static Money FromRial(long value)
+        => new Money(value);
 
     public static Money operator +(Money a, Money b)
     {
         ArgumentNullException.ThrowIfNull(a);
         ArgumentNullException.ThrowIfNull(b);
 
-        return new Money(checked(a.Value + b.Value));
+        return new Money(checked(a.RialValue + b.RialValue));
     }
 
     public static Money operator -(Money a, Money b)
@@ -39,14 +38,14 @@ public sealed class Money : BaseValueObject
         ArgumentNullException.ThrowIfNull(a);
         ArgumentNullException.ThrowIfNull(b);
 
-        return new Money(checked(a.Value - b.Value));
+        return new Money(checked(a.RialValue - b.RialValue));
     }
 
     public static Money operator *(Money money, int multiplier)
     {
         ArgumentNullException.ThrowIfNull(money);
 
-        return new Money(checked(money.Value * multiplier));
+        return new Money(checked(money.RialValue * multiplier));
     }
 
     public static Money operator /(Money money, int divisor)
@@ -56,25 +55,50 @@ public sealed class Money : BaseValueObject
         if (divisor == 0)
             throw new DivideByZeroException();
 
-        return new Money(money.Value / divisor);
+        return new Money(money.RialValue / divisor);
     }
 
     public static bool operator >(Money a, Money b)
-        => a.Value > b.Value;
+    {
+        ArgumentNullException.ThrowIfNull(a);
+        ArgumentNullException.ThrowIfNull(b);
+
+        return a.RialValue > b.RialValue;
+    }
 
     public static bool operator <(Money a, Money b)
-        => a.Value < b.Value;
+    {
+        ArgumentNullException.ThrowIfNull(a);
+        ArgumentNullException.ThrowIfNull(b);
+
+        return a.RialValue < b.RialValue;
+    }
 
     public static bool operator >=(Money a, Money b)
-        => a.Value >= b.Value;
+    {
+        ArgumentNullException.ThrowIfNull(a);
+        ArgumentNullException.ThrowIfNull(b);
+
+        return a.RialValue >= b.RialValue;
+    }
 
     public static bool operator <=(Money a, Money b)
-        => a.Value <= b.Value;
+    {
+        ArgumentNullException.ThrowIfNull(a);
+        ArgumentNullException.ThrowIfNull(b);
 
-    public long ToToman() => Value;
+        return a.RialValue <= b.RialValue;
+    }
 
-    public long ToRial() => Value / 10;
+    public long ToToman() => RialValue / 10;
+
+    public long ToRial() => RialValue;
 
     public override string ToString()
-        => $"{Value:N0} تومان";
+        => $"{RialValue:N0} ریال";
+
+    protected override IEnumerable<object?> GetEqualityComponents()
+    {
+        yield return RialValue;
+    }
 }
