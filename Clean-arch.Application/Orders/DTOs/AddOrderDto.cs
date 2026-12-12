@@ -9,6 +9,14 @@ namespace Clean_arch.Application.Orders.DTOs
 {
     public class AddOrderDto
     {
+        public AddOrderDto(Guid productId, long userId, int count, Money price)
+        {
+            ProductId = productId;
+            UserId = userId;
+            Count = count;
+            Price = price;
+        }
+
         public Guid ProductId { get;  set; }
         public long UserId { get; set; }
         public int Count { get;  set; }

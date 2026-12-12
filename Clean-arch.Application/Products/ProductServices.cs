@@ -19,7 +19,7 @@ namespace Clean_arch.Application.Products
             var product = new Product(
                 command.Name,
                 command.Description,
-                Money.FromToman(command.Price.Value)
+                Money.FromToman(command.Price.RialValue)
             );
 
             _productRepository.Add(product);
@@ -32,7 +32,7 @@ namespace Clean_arch.Application.Products
 
             product.Edit(
                 command.Name,
-                Money.FromToman(command.Price.Value),
+                Money.FromToman(command.Price.RialValue),
                 command.Description
             );
 

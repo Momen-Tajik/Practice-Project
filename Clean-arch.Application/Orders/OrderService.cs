@@ -12,12 +12,12 @@ using System.Threading.Tasks;
 
 namespace Clean_arch.Application.Orders
 {
-    public class OrderServices : IOrderServives
+    public class OrderService : IOrderServive
     {
         private readonly IOrderDomainService _orderDomainService;
         private readonly IOrderRepository _orderRepository;
         private readonly ISmsService _smsService;
-        public OrderServices(IOrderRepository orderRepository, ISmsService smsService, IOrderDomainService orderDomainService)
+        public OrderService(IOrderRepository orderRepository, ISmsService smsService, IOrderDomainService orderDomainService)
         {
             _orderRepository = orderRepository;
             _smsService = smsService;

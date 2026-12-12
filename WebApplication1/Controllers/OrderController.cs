@@ -9,9 +9,9 @@ namespace WebApplication1.Controllers
     public class OrderController : ControllerBase
     {
 
-        private IOrderServives _orderServives;
+        private IOrderServive _orderServives;
 
-        public OrderController(IOrderServives orderServives)
+        public OrderController(IOrderServive orderServives)
         {
             _orderServives = orderServives;
         }

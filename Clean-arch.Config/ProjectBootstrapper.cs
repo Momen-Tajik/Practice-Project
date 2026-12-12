@@ -23,7 +23,7 @@ namespace Clean_arch.Config
     {
         public static void Init(IServiceCollection services)
         {
-            services.AddTransient<IOrderServives,OrderServices>();
+            services.AddTransient<IOrderServive,OrderService>();
             services.AddTransient<IOrderRepository,OrderRepository>();
             services.AddTransient<IProductServices,ProductServices>();
             services.AddTransient<IProductRepository,ProductRepository>();

@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Clean_arch.Application.Orders
 {
-    public interface IOrderServives
+    public interface IOrderServive
     {
         void AddOrder(AddOrderDto command);
         void FinallyOrder(FinallyOrderDto command);
