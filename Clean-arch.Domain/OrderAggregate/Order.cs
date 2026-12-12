@@ -1,6 +1,7 @@
 ﻿
 using Clean_arch.Domain.OrderAggregate;
 using Clean_arch.Domain.OrderAggregate.Events;
+using Clean_arch.Domain.OrderAggregate.Exceptions;
 using Clean_arch.Domain.OrderAggregate.Services;
 using Clean_arch.Domain.Shared;
 
@@ -39,10 +40,10 @@ namespace Clean_arch.Domain.Orders
         }
 
         public void AddItem(
-            Guid productId,
-            int count,
-            Money price,
-            IOrderDomainService orderService)
+    Guid productId,
+    int count,
+    Money price,
+    IOrderDomainService orderService)
         {
             if (IsFinally)
                 throw new InvalidOperationException("Order is finalized.");
@@ -50,31 +51,31 @@ namespace Clean_arch.Domain.Orders
             if (count <= 0)
                 throw new ArgumentException("Count must be greater than zero.");
 
+            ArgumentNullException.ThrowIfNull(price);
+
             if (orderService != null &&
                 orderService.IsProductNotExist(productId))
             {
-                throw new Exception("Product does not exist.");
+                throw new ProductNotFoundException();
             }
 
             var existingItem = Items.FirstOrDefault(
                 p => p.ProductId == productId);
 
             if (existingItem != null)
-            {
                 return;
-            }
 
             var item = new OrderItem(
                 Id,
                 count,
                 productId,
-                Money.FromToman(price.RialValue));
+                price);
 
             Items.Add(item);
 
             TotalItems += count;
 
-            TotalPrice += price.RialValue * count;
+            TotalPrice += item.Price.RialValue * count;
         }
 
         public void Remove(Guid productId)
