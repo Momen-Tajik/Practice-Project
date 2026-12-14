@@ -12,10 +12,10 @@ namespace Clean_arch.Domain.Products.Repository
 
         void Update(Product product);
         void Add(Product product);
-        Product GetById(Guid productId);
+        Task<Product> GetById(Guid productId);
         List<Product> GetAll();
         void Delete(Guid productId);
-        void SaveChanges();
+        Task SaveChanges();
 
         bool IsProductExist(Guid Id);
 

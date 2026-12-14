@@ -8,6 +8,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="MediatR" Version="15.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\Clean-arch.Contracts\Clean-arch.Contracts.csproj" />
     <ProjectReference Include="..\Clean-arch.Domain\Clean-arch.Domain.csproj" />
   </ItemGroup>

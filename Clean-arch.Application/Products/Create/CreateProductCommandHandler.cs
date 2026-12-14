@@ -1,0 +1,33 @@
+﻿using Clean_arch.Domain.Products;
+using Clean_arch.Domain.Products.Repository;
+using Clean_arch.Domain.Shared;
+using MediatR;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Clean_arch.Application.Products.Create
+{
+    public class CreateProductCommandHandler : IRequestHandler<CreateProductCommand>
+    {
+        private readonly IProductRepository _productRepository;
+
+        public CreateProductCommandHandler(IProductRepository productRepository)
+        {
+            _productRepository = productRepository;
+        }
+
+        public  Task Handle(CreateProductCommand request, CancellationToken cancellationToken)
+        {
+            var product = new Product(request.Name,request.Description,request.Price);
+
+            _productRepository.Add(product);
+            _productRepository.SaveChanges();
+
+            return Task.CompletedTask;
+
+        }
+    }
+}

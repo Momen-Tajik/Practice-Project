@@ -11,11 +11,14 @@ using Clean_arch.Infrastructure.Persistent.Memory.Orders;
 using Clean_arch.Infrastructure.Persistent.Memory.Products;
 using Microsoft.Extensions.DependencyInjection;
 using System;
+using MediatR;
 using System.Collections.Generic;
 using System.ComponentModel.Design;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Clean_arch.Application.Products.Create;
+using Clean_arch.Application.Products.Edit;
 
 namespace Clean_arch.Config
 {
@@ -25,9 +28,17 @@ namespace Clean_arch.Config
         {
             services.AddTransient<IOrderServive,OrderService>();
             services.AddTransient<IOrderRepository,OrderRepository>();
-            services.AddTransient<IProductServices,ProductServices>();
             services.AddTransient<IProductRepository,ProductRepository>();
             services.AddTransient<IOrderDomainService, OrderDomainService>();
+
+            services.AddMediatR(cfg =>
+            {
+                cfg.RegisterServicesFromAssembly(
+                    typeof(CreateProductCommandHandler).Assembly
+                );
+            });
+
+
 
             services.AddScoped<ISmsService, SmsService>();
             services.AddSingleton<Context>();

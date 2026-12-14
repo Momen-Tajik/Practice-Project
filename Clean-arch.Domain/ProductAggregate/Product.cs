@@ -41,7 +41,7 @@ namespace Clean_arch.Domain.Products
             Images.Remove(image);
         }
 
-        public void Edit(string name, Money price, string description)
+        public void Edit(string name, string description, Money price)
         {
             Guard(name, description, price);
 
