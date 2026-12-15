@@ -1,5 +1,4 @@
-﻿using Clean_arch.Application.Orders;
-using Clean_arch.Application.Orders.Services;
+﻿
 using Clean_arch.Application.Products;
 using Clean_arch.Contracts;
 using Clean_arch.Domain.OrderAggregate.Services;
@@ -7,8 +6,6 @@ using Clean_arch.Domain.Orders.Repository;
 using Clean_arch.Domain.Products.Repository;
 using Clean_arch.Infrastructure;
 using Clean_arch.Infrastructure.Persistent.Memory;
-using Clean_arch.Infrastructure.Persistent.Memory.Orders;
-using Clean_arch.Infrastructure.Persistent.Memory.Products;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using MediatR;
@@ -19,23 +16,33 @@ using System.Text;
 using System.Threading.Tasks;
 using Clean_arch.Application.Products.Create;
 using Clean_arch.Application.Products.Edit;
+using Clean_arch.Domain.UserAggregate;
+using Clean_arch.Infrastructure.Persistent.EF.Users;
+using Clean_arch.Infrastructure.Persistent.EF.Products;
+using Clean_arch.Infrastructure.Persistent.EF.Orders;
+using Clean_arch.Infrastructure.Persistent.EF;
+using Microsoft.EntityFrameworkCore;
 
 namespace Clean_arch.Config
 {
     public class ProjectBootstrapper
     {
-        public static void Init(IServiceCollection services)
+        public static void Init(IServiceCollection services, string connectionString)
         {
-            services.AddTransient<IOrderServive,OrderService>();
-            services.AddTransient<IOrderRepository,OrderRepository>();
-            services.AddTransient<IProductRepository,ProductRepository>();
-            services.AddTransient<IOrderDomainService, OrderDomainService>();
+            services.AddTransient<IOrderRepository, OrderRepository>();
+            services.AddTransient<IProductRepository, ProductRepository>();
+            services.AddTransient<IUserRepository,UserRepository>();
 
             services.AddMediatR(cfg =>
             {
                 cfg.RegisterServicesFromAssembly(
                     typeof(CreateProductCommandHandler).Assembly
                 );
+            });
+
+            services.AddDbContext<AppDbContext>(option =>
+            {
+                option.UseSqlServer(connectionString);
             });
 
 

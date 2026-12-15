@@ -3,62 +3,75 @@ using Clean_arch.Domain.ProductAggregate;
 using Clean_arch.Domain.Shared;
 using Clean_arch.Domain.Shared.Exceptions;
 
-namespace Clean_arch.Domain.Products
+namespace Clean_arch.Domain.Products;
+
+public class Product : AggregateRoot
 {
-    public class Product : AggregateRoot
+    private readonly List<ProductImage> _images = new();
+
+    public Guid Id { get; private set; }
+
+    public string Name { get; private set; }
+
+    public string Description { get; private set; }
+
+    public Money Price { get; private set; }
+
+    public IReadOnlyCollection<ProductImage> Images => _images;
+
+    private Product() : base(DateTime.UtcNow)
     {
-        public Guid Id { get; private set; }
-        public string Name { get; private set; }
-        public string Description { get; private set; }
-        public Money Price { get; private set; }
-        public ICollection<ProductImage> Images { get; private set; }
+        
+    }
+    public Product(string name, string description, Money price)
+        : base(DateTime.UtcNow)
+    {
+        Validate(name, description, price);
 
-        public Product(string name, string description, Money price)
-            : base(DateTime.UtcNow)
-        {
-            Guard(name, description, price);
+        Id = Guid.NewGuid();
+        Name = name;
+        Description = description;
+        Price = price;
+    }
 
-            Id = Guid.NewGuid();
-            Name = name;
-            Description = description;
-            Price = price;
+    public void Edit(string name, string description, Money price)
+    {
+        Validate(name, description, price);
 
-            Images = new List<ProductImage>();
-        }
+        Name = name;
+        Description = description;
+        Price = price;
+    }
 
-        public void AddImage(string imageName)
-        {
-            Images.Add(new ProductImage(Id, imageName));
-        }
+    public void AddImage(string imageName)
+    {
+        NullOrEmptyDomainDataException.CheckString(
+            imageName, nameof(imageName));
 
-        public void RemoveImage(long id)
-        {
-            var image = Images.FirstOrDefault(i => i.Id == id);
+        _images.Add(new ProductImage(Id, imageName));
+    }
 
-            if (image == null)
-                throw new Exception("Product image not found.");
+    public void RemoveImage(long imageId)
+    {
+        var image = _images.FirstOrDefault(i => i.Id == imageId);
 
-            Images.Remove(image);
-        }
+        if (image is null)
+            throw new InvalidOperationException("Product image not found.");
 
-        public void Edit(string name, string description, Money price)
-        {
-            Guard(name, description, price);
+        _images.Remove(image);
+    }
 
-            Name = name;
-            Description = description;
-            Price = price;
-        }
+    private static void Validate(
+        string name,
+        string description,
+        Money price)
+    {
+        NullOrEmptyDomainDataException.CheckString(
+            name, nameof(name));
 
-        private void Guard(string name, string description, Money price)
-        {
-            NullOrEmptyDomainDataException.CheckString(
-                name, nameof(name));
+        NullOrEmptyDomainDataException.CheckString(
+            description, nameof(description));
 
-            NullOrEmptyDomainDataException.CheckString(
-                description, nameof(description));
-
-            ArgumentNullException.ThrowIfNull(price);
-        }
+        ArgumentNullException.ThrowIfNull(price);
     }
 }

@@ -10,23 +10,30 @@ public class User : AggregateRoot
 
     public string Email { get; private set; }
 
-    public string Name { get; private set; }
+    public string? Name { get; private set; }
 
-    public string Family { get; private set; }
+    public string? Family { get; private set; }
 
-    public PhoneNumber PhoneNumber { get; private set; }
+    public PhoneNumber? PhoneNumber { get; private set; }
 
-    public User(
-        string name,
-        string family,
-        PhoneNumber phoneNumber,
-        string email) : base(DateTime.UtcNow)
+    private User(string email)
+        : base(DateTime.UtcNow)
     {
-        Id = Guid.NewGuid();
+        if (string.IsNullOrWhiteSpace(email))
+            throw new ArgumentException("Email is required.");
 
-        ChangeName(name, family);
-        ChangePhoneNumber(phoneNumber);
-        Email = email;
+        Id = Guid.NewGuid();
+        Email = email.Trim();
+    }
+
+    public static User RegisterUser(string email)
+    {
+        var user = new User(email);
+
+        user.AddDomainEvent(
+            new UserRegistered(user.Id, user.Email));
+
+        return user;
     }
 
     public void ChangeName(string name, string family)
@@ -48,10 +55,11 @@ public class User : AggregateRoot
         PhoneNumber = phoneNumber;
     }
 
-    public static User RegisterUser(string email)
+    public void ChangeEmail(string email)
     {
-        var user = new User("", "", null, email);
-        user.AddDomainEvent(new UserRegistered(user.Id, email));
-        return user;
+        if (string.IsNullOrWhiteSpace(email))
+            throw new ArgumentException("Email is required.");
+
+        Email = email.Trim();
     }
 }

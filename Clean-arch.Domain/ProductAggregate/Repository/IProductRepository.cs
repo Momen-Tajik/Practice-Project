@@ -1,23 +1,16 @@
-﻿using Clean_arch.Domain.Orders;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Clean_arch.Domain.Products;
 
-namespace Clean_arch.Domain.Products.Repository
+namespace Clean_arch.Domain.Products.Repository;
+
+public interface IProductRepository
 {
-    public interface IProductRepository
-    {
+    Task AddAsync(Product product);
 
-        void Update(Product product);
-        void Add(Product product);
-        Task<Product> GetById(Guid productId);
-        List<Product> GetAll();
-        void Delete(Guid productId);
-        Task SaveChanges();
+    Task UpdateAsync(Product product);
 
-        bool IsProductExist(Guid Id);
+    Task DeleteAsync(Product product);
 
-    }
+    Task<Product?> GetByIdAsync(Guid productId);
+
+    Task SaveChangesAsync();
 }

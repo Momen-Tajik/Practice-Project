@@ -9,7 +9,7 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-ProjectBootstrapper.Init(builder.Services);
+ProjectBootstrapper.Init(builder.Services,builder.Configuration.GetConnectionString("DefaultConnection"));
 
 var app = builder.Build();
 

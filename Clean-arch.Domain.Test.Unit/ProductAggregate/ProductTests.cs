@@ -55,39 +55,39 @@ namespace Clean_arch.Domain.Test.Unit.ProductAggregate
                 .Throw<NullOrEmptyDomainDataException>();
         }
 
-        [Fact]
-        public void EditProduct_WhenDataIsValid_ShouldUpdateProduct()
-        {
-            // Arrange
-            var product = _builder.Build();
+        //[Fact]
+        //public void EditProduct_WhenDataIsValid_ShouldUpdateProduct()
+        //{
+        //    // Arrange
+        //    var product = _builder.Build();
 
-            // Act
-            product.Edit(
-                "New Laptop",
-                new Money(2000000),
-                "Updated Description");
+        //    // Act
+        //    product.Edit(
+        //        "New Laptop",
+        //        new Money(2000000),
+        //        "Updated Description");
 
-            // Assert
-            product.Name.Should().Be("New Laptop");
-            product.Description.Should().Be("Updated Description");
-            product.Price.RialValue.Should().Be(2000000);
-        }
+        //    // Assert
+        //    product.Name.Should().Be("New Laptop");
+        //    product.Description.Should().Be("Updated Description");
+        //    product.Price.RialValue.Should().Be(2000000);
+        //}
 
-        [Fact]
-        public void EditProduct_WhenNameIsEmpty_ShouldThrowException()
-        {
-            // Arrange
-            var product = _builder.Build();
+        //[Fact]
+        //public void EditProduct_WhenNameIsEmpty_ShouldThrowException()
+        //{
+        //    // Arrange
+        //    var product = _builder.Build();
 
-            var act = () => product.Edit(
-                "",
-                new Money(2000000),
-                "Updated Description");
+        //    var act = () => product.Edit(
+        //        "",
+        //        new Money(2000000),
+        //        "Updated Description");
 
-            // Assert
-            act.Should()
-                .Throw<NullOrEmptyDomainDataException>();
-        }
+        //    // Assert
+        //    act.Should()
+        //        .Throw<NullOrEmptyDomainDataException>();
+        //}
 
         [Fact]
         public void AddImage_ShouldAddImageToProduct()

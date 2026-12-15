@@ -3,16 +3,20 @@ namespace Clean_arch.Domain.Shared;
 
 public sealed class Money : BaseValueObject
 {
+    private Money()
+    {
+        
+    }
     public long RialValue { get; }
 
-    public Money(long value)
+    public Money(long rialValue)
     {
-        if (value < 0)
+        if (rialValue < 0)
             throw new ArgumentOutOfRangeException(
-                nameof(value),
+                nameof(rialValue),
                 "Money cannot be negative.");
 
-        RialValue = value;
+        RialValue = rialValue;
     }
 
     public static Money Zero => new Money(0);

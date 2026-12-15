@@ -22,11 +22,6 @@ namespace Clean_arch.Domain.Test.Unit.Builders
             return this;
         }
 
-        public ProductBuilder SetPrice(long rialPrice)
-        {
-            _price = new Money(rialPrice);
-            return this;
-        }
 
         public Product Build()
         {

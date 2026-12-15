@@ -1,5 +1,4 @@
-﻿using Clean_arch.Application.Orders;
-using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace WebApplication1.Controllers
@@ -9,17 +8,11 @@ namespace WebApplication1.Controllers
     public class OrderController : ControllerBase
     {
 
-        private IOrderServive _orderServives;
-
-        public OrderController(IOrderServive orderServives)
-        {
-            _orderServives = orderServives;
-        }
 
         [HttpGet]
         public IActionResult GetOrders()
         {
-            return Ok(_orderServives.GetOrders());
+            return Ok();
         }
     }
 }

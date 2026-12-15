@@ -6,9 +6,13 @@ namespace Clean_arch.Domain.Users;
 
 public sealed class PhoneNumber : BaseValueObject
 {
+    public PhoneNumber()
+    {
+        
+    }
     public string Value { get; }
 
-    private PhoneNumber(string value)
+    public PhoneNumber(string value)
     {
         Value = value;
     }

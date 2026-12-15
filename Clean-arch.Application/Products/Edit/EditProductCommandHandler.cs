@@ -19,9 +19,9 @@ namespace Clean_arch.Application.Products.Edit
 
         public async Task Handle(EditProductCommand request, CancellationToken cancellationToken)
         {
-            var product = await _repository.GetById(request.Id);
+            var product = await _repository.GetByIdAsync(request.Id);
             product.Edit(request.Name, request.Description, request.Price);
-            await _repository.SaveChanges();
+            await _repository.SaveChangesAsync();
         }
     }
 

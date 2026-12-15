@@ -10,6 +10,11 @@ namespace Clean_arch.Domain.ProductAggregate
 {
     public class ProductImage : BaseEntity
     {
+        private ProductImage() : base(DateTime.UtcNow)
+        {
+            
+        }
+
         public ProductImage(Guid productId, string imageName) : base(DateTime.UtcNow)
         {
             NullOrEmptyDomainDataException.CheckString(imageName, "imageName");

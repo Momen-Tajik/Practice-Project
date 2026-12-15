@@ -23,8 +23,8 @@ namespace Clean_arch.Application.Products.Create
         {
             var product = new Product(request.Name,request.Description,request.Price);
 
-            _productRepository.Add(product);
-            _productRepository.SaveChanges();
+            _productRepository.AddAsync(product);
+            _productRepository.SaveChangesAsync();
 
             return Task.CompletedTask;
 

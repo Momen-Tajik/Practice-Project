@@ -8,15 +8,10 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="MediatR" Version="14.3.0" />
-
-		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions"
-						  Version="10.0.14" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.14" />
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\Clean-arch.Application\Clean-arch.Application.csproj" />
-
 		<ProjectReference Include="..\Clean-arch.Infrastructure\Clean-arch.Infrastructure.csproj" />
 	</ItemGroup>
 

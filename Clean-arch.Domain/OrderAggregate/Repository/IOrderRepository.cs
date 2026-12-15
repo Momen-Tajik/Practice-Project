@@ -1,17 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿
+using Clean_arch.Domain.Orders;
 
-namespace Clean_arch.Domain.Orders.Repository
+namespace Clean_arch.Domain.Orders.Repository;
+
+public interface IOrderRepository
 {
-    public interface IOrderRepository
-    {
-        void Update(Order order);
-        void Add(Order order);
-        Order GetById(long id);
-        List<Order> GetAll();
-        void SaveChanges();
-    }
+    Task AddAsync(Order order);
+
+    Task UpdateAsync(Order order);
+
+    Task DeleteAsync(Order order);
+
+    Task SaveChangesAsync();
 }
