@@ -22,6 +22,7 @@ using Clean_arch.Infrastructure.Persistent.EF.Products;
 using Clean_arch.Infrastructure.Persistent.EF.Orders;
 using Clean_arch.Infrastructure.Persistent.EF;
 using Microsoft.EntityFrameworkCore;
+using Clean_arch.Query.Products.GetById;
 
 namespace Clean_arch.Config
 {
@@ -37,6 +38,12 @@ namespace Clean_arch.Config
             {
                 cfg.RegisterServicesFromAssembly(
                     typeof(CreateProductCommandHandler).Assembly
+                );
+            });
+            services.AddMediatR(cfg =>
+            {
+                cfg.RegisterServicesFromAssembly(
+                    typeof(GetProductByIdQueryHandler).Assembly
                 );
             });
 

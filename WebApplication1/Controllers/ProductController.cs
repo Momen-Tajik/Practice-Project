@@ -1,7 +1,8 @@
 ﻿using Clean_arch.Application.Products.Create;
 using Clean_arch.Application.Products.Edit;
+using Clean_arch.Query.Products.DTOs;
+using Clean_arch.Query.Products.GetList;
 using MediatR;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace WebApplication1.Controllers
@@ -10,21 +11,27 @@ namespace WebApplication1.Controllers
     [ApiController]
     public class ProductController : ControllerBase
     {
-        IMediator _mediator;
+        private readonly IMediator _mediator;
 
         public ProductController(IMediator mediator)
         {
             _mediator = mediator;
         }
 
-        [HttpPost]
+        [HttpPost("Create")]
         public async Task<IActionResult> CreateProduct(CreateProductCommand command)
         {
             await _mediator.Send(command);
             return Ok();
         }
 
-        [HttpPost]
+        [HttpGet]
+        public async Task<List<ProductDto>> GetProducts()
+        {
+            return await _mediator.Send(new GetProductListQuery());
+        }
+
+        [HttpPut("Edit")]
         public async Task<IActionResult> EditProduct(EditProductCommand command)
         {
             await _mediator.Send(command);

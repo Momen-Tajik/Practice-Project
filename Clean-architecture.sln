@@ -23,7 +23,9 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{4EE7C61A
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Clean-arch.Domain.Test.Unit", "Clean-arch.Domain.Test.Unit\Clean-arch.Domain.Test.Unit.csproj", "{75D4263B-C6F1-4003-8793-D890B10FE61B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Clean-arch.Application.Test.Unit", "Clean-arch.Application.Test.Unit\Clean-arch.Application.Test.Unit.csproj", "{0F6A4725-3B7B-4026-92F9-5E583C80A26C}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Clean-arch.Application.Test.Unit", "Clean-arch.Application.Test.Unit\Clean-arch.Application.Test.Unit.csproj", "{0F6A4725-3B7B-4026-92F9-5E583C80A26C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Clean-arch.Query", "Clean-arch.Query\Clean-arch.Query.csproj", "{C7B82889-669B-4CA7-B8E3-F4E08BCE7F0B}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -63,6 +65,10 @@ Global
 		{0F6A4725-3B7B-4026-92F9-5E583C80A26C}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0F6A4725-3B7B-4026-92F9-5E583C80A26C}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{0F6A4725-3B7B-4026-92F9-5E583C80A26C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C7B82889-669B-4CA7-B8E3-F4E08BCE7F0B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C7B82889-669B-4CA7-B8E3-F4E08BCE7F0B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C7B82889-669B-4CA7-B8E3-F4E08BCE7F0B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C7B82889-669B-4CA7-B8E3-F4E08BCE7F0B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -77,6 +83,7 @@ Global
 		{29C48E29-74DA-46BC-95A2-DE441EF26EA7} = {651B3E35-0554-4BEB-8472-856F4C79DD9C}
 		{75D4263B-C6F1-4003-8793-D890B10FE61B} = {4EE7C61A-1218-41AB-A494-9AAE321485C9}
 		{0F6A4725-3B7B-4026-92F9-5E583C80A26C} = {4EE7C61A-1218-41AB-A494-9AAE321485C9}
+		{C7B82889-669B-4CA7-B8E3-F4E08BCE7F0B} = {651B3E35-0554-4BEB-8472-856F4C79DD9C}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {8765A015-6D9C-46A1-8A80-5BFBCBEA23E2}
