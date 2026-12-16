@@ -1,5 +1,6 @@
 ﻿
 using Clean_arch.Domain.ProductAggregate;
+using Clean_arch.Domain.ProductAggregate.Events;
 using Clean_arch.Domain.Shared;
 using Clean_arch.Domain.Shared.Exceptions;
 
@@ -32,6 +33,7 @@ public class Product : AggregateRoot
         Name = name;
         Description = description;
         Price = price;
+        AddDomainEvent(new ProductCreated(Id,Name));
     }
 
     public void Edit(string name, string description, Money price)

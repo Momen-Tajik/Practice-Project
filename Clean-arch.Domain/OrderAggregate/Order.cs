@@ -97,8 +97,7 @@ public class Order : AggregateRoot
                 "Order is already finalized.");
 
         if (!_items.Any())
-            throw new InvalidOperationException(
-                "Cannot finalize an empty order.");
+            throw new InvalidOperationException("Cannot finalize an empty order.");
 
         IsFinally = true;
         FinallyDate = DateTime.UtcNow;

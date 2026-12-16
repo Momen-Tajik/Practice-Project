@@ -19,16 +19,6 @@ namespace Clean_arch.Domain.Shared
         public DateTime CreatedDate { get; private set; }
     }
 
-    public abstract class BaseDomainEvent
-    {
-        protected BaseDomainEvent()
-        {
-            CreatedDate = new DateTime();
-        }
-
-        public DateTime CreatedDate { get; protected set; }
-    }
-
     public abstract class AggregateRoot : BaseEntity
     {
         private readonly List<BaseDomainEvent> _domainEvents = new();
