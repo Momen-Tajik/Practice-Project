@@ -23,10 +23,6 @@ namespace Clean_arch.Application.Products.Create
         public  Task Handle(CreateProductCommand request, CancellationToken cancellationToken)
         {
             var product = new Product(request.Name,request.Description,request.Price);
-            var validator = new CreateProductCommandValidator();
-            var checker = validator.Validate(request);
-            if (!checker.IsValid)
-                throw new InvalidDomainDataException(checker.Errors[0].ToString());
             _productRepository.AddAsync(product);
             _productRepository.SaveChangesAsync();
 

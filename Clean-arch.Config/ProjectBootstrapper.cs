@@ -23,6 +23,8 @@ using Clean_arch.Infrastructure.Persistent.EF.Orders;
 using Clean_arch.Infrastructure.Persistent.EF;
 using Microsoft.EntityFrameworkCore;
 using Clean_arch.Query.Products.GetById;
+using Clean_arch.Application.Shared;
+using FluentValidation;
 
 namespace Clean_arch.Config
 {
@@ -33,6 +35,8 @@ namespace Clean_arch.Config
             services.AddTransient<IOrderRepository, OrderRepository>();
             services.AddTransient<IProductRepository, ProductRepository>();
             services.AddTransient<IUserRepository,UserRepository>();
+
+            services.AddTransient(typeof(IPipelineBehavior<,>), typeof(CommandValidationBehavior<,>));
 
             services.AddMediatR(cfg =>
             {
@@ -47,6 +51,7 @@ namespace Clean_arch.Config
                 );
             });
 
+            services.AddValidatorsFromAssembly(typeof(CreateProductCommandValidator).Assembly);
             services.AddDbContext<AppDbContext>(option =>
             {
                 option.UseSqlServer(connectionString);

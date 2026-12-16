@@ -17,5 +17,6 @@ namespace Clean_arch.Application.Shared.Exceptions
         {
             
         }
+
     }
 }
