@@ -1,5 +1,4 @@
-﻿
-using Clean_arch.Domain.Products;
+﻿using Clean_arch.Domain.Products;
 using Clean_arch.Domain.Products.Repository;
 using Microsoft.EntityFrameworkCore;
 
@@ -35,9 +34,11 @@ public class ProductRepository : IProductRepository
     {
         await _context.SaveChangesAsync();
     }
+
     public async Task<Product?> GetByIdAsync(Guid productId)
     {
         return await _context.Products
-            .FirstOrDefaultAsync(p => p.Id == productId);
+            .Include(p => p.Images)
+            .FirstOrDefaultAsync(p => p.AggregateId == productId);
     }
 }

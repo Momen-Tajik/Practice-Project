@@ -9,13 +9,13 @@ namespace Clean_arch.Domain.OrderAggregate.Events
 {
     public class OrderFinalized : BaseDomainEvent
     {
-        public OrderFinalized(long orderId, long userId)
+        public OrderFinalized(Guid orderId, long userId)
         {
             OrderId = orderId;
             UserId = userId;
         }
 
-        public long OrderId { get; set; }
+        public Guid OrderId { get; set; }
         public long UserId { get; set; }
     }
 }

@@ -1,46 +1,42 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Clean_arch.Domain.Shared
+namespace Clean_arch.Domain.Shared;
+
+public abstract class BaseEntity
 {
-    public abstract class BaseEntity
+    public long Id { get; private set; }
+
+    public DateTime CreatedDate { get; private set; }
+
+    protected BaseEntity(DateTime createdDate)
     {
-        protected BaseEntity(DateTime createdDate)
-        {
-            CreatedDate = new DateTime();
-        }
+        CreatedDate = createdDate;
+    }
+}
 
-        public long Id { get; private set; }
+public abstract class AggregateRoot : BaseEntity
+{
+    private readonly List<BaseDomainEvent> _domainEvents = new();
 
-        public DateTime CreatedDate { get; private set; }
+    public Guid AggregateId { get; protected set; }
+
+    protected AggregateRoot(DateTime createdDate)
+        : base(createdDate)
+    {
+        AggregateId = Guid.NewGuid();
     }
 
-    public abstract class AggregateRoot : BaseEntity
+    [NotMapped]
+    public IReadOnlyCollection<BaseDomainEvent> DomainEvents
+        => _domainEvents.AsReadOnly();
+
+    protected void AddDomainEvent(BaseDomainEvent domainEvent)
     {
-        private readonly List<BaseDomainEvent> _domainEvents = new();
-
-        protected AggregateRoot(DateTime createdDate)
-            : base(createdDate)
-        {
-        }
-
-        [NotMapped]
-        public IReadOnlyCollection<BaseDomainEvent> DomainEvents
-            => _domainEvents.AsReadOnly();
-
-        protected void AddDomainEvent(BaseDomainEvent domainEvent)
-        {
-            _domainEvents.Add(domainEvent);
-        }
-
-        public void ClearDomainEvents()
-        {
-            _domainEvents.Clear();
-        }
+        _domainEvents.Add(domainEvent);
     }
 
+    public void ClearDomainEvents()
+    {
+        _domainEvents.Clear();
+    }
 }

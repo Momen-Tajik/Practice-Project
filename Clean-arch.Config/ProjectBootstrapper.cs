@@ -25,6 +25,12 @@ using Microsoft.EntityFrameworkCore;
 using Clean_arch.Query.Products.GetById;
 using Clean_arch.Application.Shared;
 using FluentValidation;
+using MongoDB.Driver;
+using Clean_arch.Query.Models.Products;
+using Clean_arch.Query.Repositories;
+using MongoDB.Bson.Serialization.Serializers;
+using MongoDB.Bson.Serialization;
+using MongoDB.Bson;
 
 namespace Clean_arch.Config
 {
@@ -32,9 +38,14 @@ namespace Clean_arch.Config
     {
         public static void Init(IServiceCollection services, string connectionString)
         {
+
+            BsonSerializer.RegisterSerializer(new GuidSerializer(GuidRepresentation.Standard));
             services.AddTransient<IOrderRepository, OrderRepository>();
             services.AddTransient<IProductRepository, ProductRepository>();
             services.AddTransient<IUserRepository,UserRepository>();
+
+            services.AddTransient<IProductQueryRepository, ProductQueryRepository>();
+
 
             services.AddTransient(typeof(IPipelineBehavior<,>), typeof(CommandValidationBehavior<,>));
 
@@ -49,6 +60,11 @@ namespace Clean_arch.Config
                 cfg.RegisterServicesFromAssembly(
                     typeof(GetProductByIdQueryHandler).Assembly
                 );
+            });
+
+            services.AddSingleton<IMongoClient, MongoClient>(option =>
+            {
+                return new MongoClient("mongodb://localhost:27017");
             });
 
             services.AddValidatorsFromAssembly(typeof(CreateProductCommandValidator).Assembly);

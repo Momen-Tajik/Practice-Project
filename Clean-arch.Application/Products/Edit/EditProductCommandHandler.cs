@@ -1,29 +1,44 @@
-﻿using Clean_arch.Domain.Products.Repository;
+﻿
+using Clean_arch.Domain.Products.Repository;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace Clean_arch.Application.Products.Edit
+namespace Clean_arch.Application.Products.Edit;
+
+public class EditProductCommandHandler
+    : IRequestHandler<EditProductCommand>
 {
-    public class EditProductCommandHandler : IRequestHandler<EditProductCommand>
+    private readonly IProductRepository _repository;
+    private readonly IPublisher _publisher;
+
+    public EditProductCommandHandler(
+        IProductRepository repository,
+        IPublisher publisher)
     {
-        private readonly IProductRepository _repository;
-
-        public EditProductCommandHandler(IProductRepository repository)
-        {
-            _repository = repository;
-        }
-
-        public async Task Handle(EditProductCommand request, CancellationToken cancellationToken)
-        {
-            var product = await _repository.GetByIdAsync(request.Id);
-            product.Edit(request.Name, request.Description, request.Price);
-            await _repository.SaveChangesAsync();
-        }
+        _repository = repository;
+        _publisher = publisher;
     }
 
+    public async Task Handle(
+        EditProductCommand request,
+        CancellationToken cancellationToken)
+    {
+        var product = await _repository.GetByIdAsync(request.Id);
 
+        if (product == null)
+            throw new Exception("Product not found.");
+
+        product.Edit(
+            request.Name,
+            request.Description,
+            request.Price);
+
+        await _repository.SaveChangesAsync();
+
+        foreach (var domainEvent in product.DomainEvents)
+        {
+            await _publisher.Publish(domainEvent, cancellationToken);
+        }
+
+        product.ClearDomainEvents();
+    }
 }

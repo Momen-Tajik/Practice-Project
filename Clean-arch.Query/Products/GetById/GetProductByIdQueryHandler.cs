@@ -1,23 +1,23 @@
 ﻿using Clean_arch.Infrastructure.Persistent.EF;
+using Clean_arch.Query.Models.Products;
 using Clean_arch.Query.Products.DTOs;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
 namespace Clean_arch.Query.Products.GetById
 {
-    public class GetProductByIdQueryHandler : IRequestHandler<GetProductByIdQuery, ProductDto> 
+    public class GetProductByIdQueryHandler : IRequestHandler<GetProductByIdQuery, ProductQueryModel?> 
     {
-        private readonly AppDbContext _context;
+        private readonly IProductQueryRepository _readRepository;
 
-        public GetProductByIdQueryHandler(AppDbContext context)
+        public GetProductByIdQueryHandler(IProductQueryRepository readRepository)
         {
-            _context = context;
+            _readRepository = readRepository;
         }
 
-        public async Task<ProductDto> Handle(GetProductByIdQuery request, CancellationToken cancellationToken)
+        public async Task<ProductQueryModel?> Handle(GetProductByIdQuery request, CancellationToken cancellationToken)
         {
-            var productId = await _context.Products.FirstOrDefaultAsync(p=>p.Id == request.ProductId);
-            return ProductMapper.MapProductToDto(productId);
+            return await _readRepository.GetByIdAsync(request.ProductId);
         }
     }
 

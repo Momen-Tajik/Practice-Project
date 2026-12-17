@@ -30,6 +30,9 @@ namespace Clean_arch.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
 
+                    b.Property<Guid>("AggregateId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime2");
 
@@ -47,7 +50,7 @@ namespace Clean_arch.Infrastructure.Migrations
                     b.ToTable("Orders");
                 });
 
-            modelBuilder.Entity("Clean_arch.Domain.ProductAggregate.ProductImage", b =>
+            modelBuilder.Entity("Clean_arch.Domain.Orders.OrderItem", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -55,27 +58,37 @@ namespace Clean_arch.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
 
+                    b.Property<int>("Count")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("ImageName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<Guid>("OrderId")
+                        .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("productId")
+                    b.Property<long?>("OrderId1")
+                        .HasColumnType("bigint");
+
+                    b.Property<Guid>("ProductId")
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("productId");
+                    b.HasIndex("OrderId1");
 
-                    b.ToTable("ProductImages");
+                    b.ToTable("OrderItems");
                 });
 
             modelBuilder.Entity("Clean_arch.Domain.Products.Product", b =>
                 {
-                    b.Property<Guid>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<Guid>("AggregateId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime>("CreatedDate")
@@ -100,6 +113,9 @@ namespace Clean_arch.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid>("AggregateId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime2");
 
@@ -118,7 +134,7 @@ namespace Clean_arch.Infrastructure.Migrations
                     b.ToTable("Users");
                 });
 
-            modelBuilder.Entity("OrderItem", b =>
+            modelBuilder.Entity("ProductImage", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -126,31 +142,50 @@ namespace Clean_arch.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
 
-                    b.Property<int>("Count")
-                        .HasColumnType("int");
-
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<long>("OrderId")
-                        .HasColumnType("bigint");
+                    b.Property<string>("ImageName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<Guid>("ProductId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<long?>("ProductId1")
+                        .HasColumnType("bigint");
+
                     b.HasKey("Id");
 
-                    b.HasIndex("OrderId");
+                    b.HasIndex("ProductId1");
 
-                    b.ToTable("OrderItems");
+                    b.ToTable("ProductImages");
                 });
 
-            modelBuilder.Entity("Clean_arch.Domain.ProductAggregate.ProductImage", b =>
+            modelBuilder.Entity("Clean_arch.Domain.Orders.OrderItem", b =>
                 {
-                    b.HasOne("Clean_arch.Domain.Products.Product", null)
-                        .WithMany("Images")
-                        .HasForeignKey("productId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                    b.HasOne("Clean_arch.Domain.Orders.Order", null)
+                        .WithMany("Items")
+                        .HasForeignKey("OrderId1");
+
+                    b.OwnsOne("Clean_arch.Domain.Shared.Money", "Price", b1 =>
+                        {
+                            b1.Property<long>("OrderItemId")
+                                .HasColumnType("bigint");
+
+                            b1.Property<long>("RialValue")
+                                .HasColumnType("bigint")
+                                .HasColumnName("Price");
+
+                            b1.HasKey("OrderItemId");
+
+                            b1.ToTable("OrderItems");
+
+                            b1.WithOwner()
+                                .HasForeignKey("OrderItemId");
+                        });
+
+                    b.Navigation("Price")
                         .IsRequired();
                 });
 
@@ -158,8 +193,8 @@ namespace Clean_arch.Infrastructure.Migrations
                 {
                     b.OwnsOne("Clean_arch.Domain.Shared.Money", "Price", b1 =>
                         {
-                            b1.Property<Guid>("ProductId")
-                                .HasColumnType("uniqueidentifier");
+                            b1.Property<long>("ProductId")
+                                .HasColumnType("bigint");
 
                             b1.Property<long>("RialValue")
                                 .HasColumnType("bigint")
@@ -200,33 +235,11 @@ namespace Clean_arch.Infrastructure.Migrations
                     b.Navigation("PhoneNumber");
                 });
 
-            modelBuilder.Entity("OrderItem", b =>
+            modelBuilder.Entity("ProductImage", b =>
                 {
-                    b.HasOne("Clean_arch.Domain.Orders.Order", null)
-                        .WithMany("Items")
-                        .HasForeignKey("OrderId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.OwnsOne("Clean_arch.Domain.Shared.Money", "Price", b1 =>
-                        {
-                            b1.Property<long>("OrderItemId")
-                                .HasColumnType("bigint");
-
-                            b1.Property<long>("RialValue")
-                                .HasColumnType("bigint")
-                                .HasColumnName("Price");
-
-                            b1.HasKey("OrderItemId");
-
-                            b1.ToTable("OrderItems");
-
-                            b1.WithOwner()
-                                .HasForeignKey("OrderItemId");
-                        });
-
-                    b.Navigation("Price")
-                        .IsRequired();
+                    b.HasOne("Clean_arch.Domain.Products.Product", null)
+                        .WithMany("Images")
+                        .HasForeignKey("ProductId1");
                 });
 
             modelBuilder.Entity("Clean_arch.Domain.Orders.Order", b =>

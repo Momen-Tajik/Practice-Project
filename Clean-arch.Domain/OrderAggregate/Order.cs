@@ -1,5 +1,4 @@
-﻿
-using Clean_arch.Domain.OrderAggregate;
+﻿using Clean_arch.Domain.OrderAggregate;
 using Clean_arch.Domain.OrderAggregate.Events;
 using Clean_arch.Domain.OrderAggregate.Exceptions;
 using Clean_arch.Domain.OrderAggregate.Services;
@@ -9,12 +8,11 @@ namespace Clean_arch.Domain.Orders;
 
 public class Order : AggregateRoot
 {
+    private readonly List<OrderItem> _items = new();
+
     private Order() : base(DateTime.UtcNow)
     {
-        
     }
-
-    private readonly List<OrderItem> _items = new();
 
     public long UserId { get; private set; }
 
@@ -29,8 +27,7 @@ public class Order : AggregateRoot
 
     public IReadOnlyCollection<OrderItem> Items => _items;
 
-    public Order(long userId)
-        : base(DateTime.UtcNow)
+    public Order(long userId) : base(DateTime.UtcNow)
     {
         if (userId <= 0)
             throw new ArgumentOutOfRangeException(nameof(userId));
@@ -67,7 +64,7 @@ public class Order : AggregateRoot
                 "Product already exists in order.");
 
         var item = new OrderItem(
-            Id,
+            AggregateId,
             count,
             productId,
             price);
@@ -97,11 +94,12 @@ public class Order : AggregateRoot
                 "Order is already finalized.");
 
         if (!_items.Any())
-            throw new InvalidOperationException("Cannot finalize an empty order.");
+            throw new InvalidOperationException(
+                "Cannot finalize an empty order.");
 
         IsFinally = true;
         FinallyDate = DateTime.UtcNow;
 
-        AddDomainEvent(new OrderFinalized(Id, UserId));
+        AddDomainEvent(new OrderFinalized(AggregateId, UserId));
     }
 }

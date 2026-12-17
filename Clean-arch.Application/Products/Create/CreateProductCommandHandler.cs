@@ -1,40 +1,42 @@
-﻿using Clean_arch.Domain.Products;
+﻿
+using Clean_arch.Domain.Products;
 using Clean_arch.Domain.Products.Repository;
-using Clean_arch.Domain.Shared;
-using Clean_arch.Domain.Shared.Exceptions;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace Clean_arch.Application.Products.Create
+namespace Clean_arch.Application.Products.Create;
+
+public class CreateProductCommandHandler
+    : IRequestHandler<CreateProductCommand>
 {
-    public class CreateProductCommandHandler : IRequestHandler<CreateProductCommand>
+    private readonly IProductRepository _repository;
+    private readonly IPublisher _publisher;
+
+    public CreateProductCommandHandler(
+        IProductRepository repository,
+        IPublisher publisher)
     {
-        private readonly IProductRepository _productRepository;
-        private readonly IMediator _mediator;
+        _repository = repository;
+        _publisher = publisher;
+    }
 
-        public CreateProductCommandHandler(IProductRepository productRepository, IMediator mediator)
+    public async Task Handle(
+        CreateProductCommand request,
+        CancellationToken cancellationToken)
+    {
+        var product = new Product(
+            request.Name,
+            request.Description,
+            request.Price);
+
+        await _repository.AddAsync(product);
+
+        await _repository.SaveChangesAsync();
+
+        foreach (var domainEvent in product.DomainEvents)
         {
-            _productRepository = productRepository;
-            _mediator = mediator;
+            await _publisher.Publish(domainEvent, cancellationToken);
         }
 
-        public  Task Handle(CreateProductCommand request, CancellationToken cancellationToken)
-        {
-            var product = new Product(request.Name,request.Description,request.Price);
-            _productRepository.AddAsync(product);
-            _productRepository.SaveChangesAsync();
-
-            foreach (var _event in product.DomainEvents)
-            {
-                 _mediator.Publish(_event);
-            }
-
-            return Task.CompletedTask;
-
-        }
+        product.ClearDomainEvents();
     }
 }
