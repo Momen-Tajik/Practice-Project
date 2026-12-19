@@ -25,7 +25,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Clean-arch.Domain.Test.Unit
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Clean-arch.Application.Test.Unit", "Clean-arch.Application.Test.Unit\Clean-arch.Application.Test.Unit.csproj", "{0F6A4725-3B7B-4026-92F9-5E583C80A26C}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Clean-arch.Query", "Clean-arch.Query\Clean-arch.Query.csproj", "{C7B82889-669B-4CA7-B8E3-F4E08BCE7F0B}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Clean-arch.Query", "Clean-arch.Query\Clean-arch.Query.csproj", "{C7B82889-669B-4CA7-B8E3-F4E08BCE7F0B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Clean-arch.Api", "Clean-arch.Api\Clean-arch.Api.csproj", "{7CBFDD06-90FC-414D-A695-51F1BBF77BE7}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -69,6 +71,10 @@ Global
 		{C7B82889-669B-4CA7-B8E3-F4E08BCE7F0B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C7B82889-669B-4CA7-B8E3-F4E08BCE7F0B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C7B82889-669B-4CA7-B8E3-F4E08BCE7F0B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7CBFDD06-90FC-414D-A695-51F1BBF77BE7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7CBFDD06-90FC-414D-A695-51F1BBF77BE7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7CBFDD06-90FC-414D-A695-51F1BBF77BE7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7CBFDD06-90FC-414D-A695-51F1BBF77BE7}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -84,6 +90,7 @@ Global
 		{75D4263B-C6F1-4003-8793-D890B10FE61B} = {4EE7C61A-1218-41AB-A494-9AAE321485C9}
 		{0F6A4725-3B7B-4026-92F9-5E583C80A26C} = {4EE7C61A-1218-41AB-A494-9AAE321485C9}
 		{C7B82889-669B-4CA7-B8E3-F4E08BCE7F0B} = {651B3E35-0554-4BEB-8472-856F4C79DD9C}
+		{7CBFDD06-90FC-414D-A695-51F1BBF77BE7} = {A1308667-6ADF-4745-BAC4-E6E811F0C9D8}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {8765A015-6D9C-46A1-8A80-5BFBCBEA23E2}

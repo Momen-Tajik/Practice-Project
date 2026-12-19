@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Clean_arch.Application.Products.Create
 {
-    public class CreateProductCommand:IRequest
+    public class CreateProductCommand:IRequest<Guid>
     {
         public CreateProductCommand(string name, string description, Money price)
         {

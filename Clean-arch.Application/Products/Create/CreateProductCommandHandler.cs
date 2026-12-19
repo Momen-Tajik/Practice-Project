@@ -5,8 +5,7 @@ using MediatR;
 
 namespace Clean_arch.Application.Products.Create;
 
-public class CreateProductCommandHandler
-    : IRequestHandler<CreateProductCommand>
+public class CreateProductCommandHandler : IRequestHandler<CreateProductCommand,Guid>
 {
     private readonly IProductRepository _repository;
     private readonly IPublisher _publisher;
@@ -19,9 +18,7 @@ public class CreateProductCommandHandler
         _publisher = publisher;
     }
 
-    public async Task Handle(
-        CreateProductCommand request,
-        CancellationToken cancellationToken)
+    public async Task<Guid> Handle( CreateProductCommand request, CancellationToken cancellationToken)
     {
         var product = new Product(
             request.Name,
@@ -37,6 +34,9 @@ public class CreateProductCommandHandler
             await _publisher.Publish(domainEvent, cancellationToken);
         }
 
+
         product.ClearDomainEvents();
+
+        return  product.AggregateId;
     }
 }
