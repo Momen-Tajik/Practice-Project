@@ -1,4 +1,6 @@
-﻿using Clean_arch.Application.Products.Create;
+﻿using AutoMapper;
+using Clean_arch.Api.ViewModels.Products;
+using Clean_arch.Application.Products.Create;
 using Clean_arch.Application.Products.Edit;
 using Clean_arch.Query.Models.Products;
 using Clean_arch.Query.Products.GetById;
@@ -14,22 +16,27 @@ namespace Clean_arch.Api.Controllers
     public class ProductController : ControllerBase
     {
         private readonly IMediator _mediator;
-
-        public ProductController(IMediator mediator)
+        private readonly IMapper _mapper;
+        public ProductController(IMediator mediator, IMapper mapper)
         {
             _mediator = mediator;
+            _mapper = mapper;
         }
 
         [HttpGet]
-        public async Task<List<ProductQueryModel>> GetProducts()
+        public async Task<List<ProductViewModel>> GetProducts()
         {
-            return await _mediator.Send(new GetProductListQuery());
+            var products = await _mediator.Send(new GetProductListQuery());
+            return _mapper.Map <List<ProductViewModel>>(products).AddLinks();    
         }
 
         [HttpGet("{id}")]
-        public async Task<ProductQueryModel> GetProductById(Guid id)
+        public async Task<ActionResult<ProductViewModel>> GetProductById(Guid id)
         {
-            return await _mediator.Send(new GetProductByIdQuery(id));
+            var product = await _mediator.Send(new GetProductByIdQuery(id));
+            if (product == null)
+                return NotFound("product not found");
+            return _mapper.Map<ProductViewModel>(product).AddLinks();
         }
 
         [HttpPost]

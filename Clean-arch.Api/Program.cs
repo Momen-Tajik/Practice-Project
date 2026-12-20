@@ -1,3 +1,4 @@
+using Clean_arch.Api;
 using Clean_arch.Config;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -8,6 +9,9 @@ ProjectBootstrapper.Init(builder.Services, builder.Configuration.GetConnectionSt
 
 
 builder.Services.AddControllers();
+
+builder.Services.AddAutoMapper(typeof(MapProfile).Assembly);
+
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
