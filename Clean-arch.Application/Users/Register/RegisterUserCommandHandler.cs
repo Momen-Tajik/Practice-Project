@@ -9,25 +9,34 @@ public class RegisterUserCommandHandler
     : IRequestHandler<RegisterUserCommand, Guid>
 {
     private readonly IUserRepository _userRepository;
+    private readonly IPublisher _publisher;
 
     public RegisterUserCommandHandler(
-        IUserRepository userRepository)
+        IUserRepository userRepository,
+        IPublisher publisher)
     {
         _userRepository = userRepository;
+        _publisher = publisher;
     }
 
     public async Task<Guid> Handle(
         RegisterUserCommand request,
         CancellationToken cancellationToken)
     {
-        // Create User
-        var user = User.RegisterUser(request.Email);
+        var user = User.RegisterUser(
+            request.Email,
+            request.PhoneNumber
+        );
 
-        // Save User
         await _userRepository.AddAsync(user);
-
-        // Save Changes
         await _userRepository.SaveChangesAsync();
+
+        foreach (var domainEvent in user.DomainEvents)
+        {
+            await _publisher.Publish(domainEvent, cancellationToken);
+        }
+
+        user.ClearDomainEvents();
 
         return user.Id;
     }

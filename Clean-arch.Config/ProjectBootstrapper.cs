@@ -32,6 +32,8 @@ using MongoDB.Bson.Serialization.Serializers;
 using MongoDB.Bson.Serialization;
 using MongoDB.Bson;
 using Clean_arch.Application.Users.Register;
+using Clean_arch.Query.Models.Users;
+using Clean_arch.Query.EventHandlers.User;
 
 namespace Clean_arch.Config
 {
@@ -46,7 +48,7 @@ namespace Clean_arch.Config
             services.AddTransient<IUserRepository,UserRepository>();
 
             services.AddTransient<IProductQueryRepository, ProductQueryRepository>();
-
+            services.AddScoped<IUserQueryRepository, UserQueryRepository>();
 
             services.AddTransient(typeof(IPipelineBehavior<,>), typeof(CommandValidationBehavior<,>));
 
@@ -56,6 +58,13 @@ namespace Clean_arch.Config
                     typeof(CreateProductCommandHandler).Assembly
                 );
             });
+
+            services.AddMediatR(cfg =>
+            {
+                cfg.RegisterServicesFromAssembly(typeof(UserRegisteredEventHandler).Assembly);
+            });
+
+
             services.AddMediatR(cfg =>
             {
                 cfg.RegisterServicesFromAssembly(

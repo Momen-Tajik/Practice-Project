@@ -11,5 +11,9 @@ public interface IUserRepository
 
     Task DeleteAsync(User user);
 
+
+    Task<User?> GetByIdAsync(Guid userId);
+
+
     Task SaveChangesAsync();
 }

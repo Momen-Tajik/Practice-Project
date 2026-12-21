@@ -35,4 +35,12 @@ public class UserRepository : IUserRepository
     {
         await _context.SaveChangesAsync();
     }
+
+
+    public async Task<User?> GetByIdAsync(Guid userId)
+    {
+        return await _context.Users
+            .FirstOrDefaultAsync(u => u.Id == userId);
+    }
+
 }

@@ -6,6 +6,7 @@ using Clean_arch.Query.Models.Products;
 using Clean_arch.Query.Products.GetById;
 using Clean_arch.Query.Products.GetList;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -24,6 +25,7 @@ namespace Clean_arch.Api.Controllers
         }
 
         [HttpGet]
+        [Authorize]
         public async Task<List<ProductViewModel>> GetProducts()
         {
             var products = await _mediator.Send(new GetProductListQuery());

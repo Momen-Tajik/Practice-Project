@@ -26,15 +26,25 @@ public class User : AggregateRoot
         Email = email.Trim();
     }
 
-    public static User RegisterUser(string email)
+
+    public static User RegisterUser(
+        string email,
+        string phoneNumber)
     {
         var user = new User(email);
 
+        user.ChangePhoneNumber(
+            PhoneNumber.Create(phoneNumber)
+        );
+
         user.AddDomainEvent(
-            new UserRegistered(user.Id, user.Email));
+            new UserRegistered(user.Id, user.Email)
+        );
+
 
         return user;
     }
+
 
     public void ChangeName(string name, string family)
     {
