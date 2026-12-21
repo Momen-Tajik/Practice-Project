@@ -31,6 +31,7 @@ using Clean_arch.Query.Repositories;
 using MongoDB.Bson.Serialization.Serializers;
 using MongoDB.Bson.Serialization;
 using MongoDB.Bson;
+using Clean_arch.Application.Users.Register;
 
 namespace Clean_arch.Config
 {
@@ -61,6 +62,13 @@ namespace Clean_arch.Config
                     typeof(GetProductByIdQueryHandler).Assembly
                 );
             });
+
+            services.AddMediatR(cfg =>
+            cfg.RegisterServicesFromAssembly(
+            typeof(RegisterUserCommand).Assembly));
+
+            services.AddValidatorsFromAssembly(
+                typeof(RegisterUserCommandValidator).Assembly);
 
             services.AddSingleton<IMongoClient, MongoClient>(option =>
             {
