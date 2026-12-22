@@ -9,37 +9,27 @@ public class UserQueryRepository
 {
     private readonly IMongoCollection<UserQueryModel> _collection;
 
-    public UserQueryRepository(IMongoClient client)
-        : base(client)
+    public UserQueryRepository(IMongoClient client) : base(client)
     {
         var database = client.GetDatabase("Clean-Arch");
 
-        _collection = database.GetCollection<UserQueryModel>(
-            "Users"
-        );
+        _collection = database.GetCollection<UserQueryModel>("UserQueryModel");
     }
 
     public async Task<UserQueryModel?> GetByEmailAsync(string email)
     {
-        Console.WriteLine($"Requested Email: [{email}]");
+        if (string.IsNullOrWhiteSpace(email))
+            return null;
 
-        var allUsers = await _collection
-            .Find(Builders<UserQueryModel>.Filter.Empty)
-            .ToListAsync();
+        var normalizedEmail = email.Trim().ToLowerInvariant();
 
-        Console.WriteLine($"Users Count: {allUsers.Count}");
+        var filter = Builders<UserQueryModel>.Filter.Eq(
+            x => x.Email,
+            normalizedEmail
+        );
 
-        foreach (var user in allUsers)
-        {
-            Console.WriteLine($"Database Email: [{user.Email}]");
-        }
-
-        var result = await _collection
-            .Find(x => x.Email == email)
+        return await _collection
+            .Find(filter)
             .FirstOrDefaultAsync();
-
-        Console.WriteLine($"Found User: {result != null}");
-
-        return result;
     }
 }

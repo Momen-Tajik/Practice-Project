@@ -9,5 +9,5 @@ using System.Threading.Tasks;
 
 namespace Clean_arch.Query.Users.GetByEmail
 {
-    public record GetUserByEmailQuery(string email):IRequest<UserQueryModel?>;
+    public record GetUserByEmailQuery(string Email):IRequest<UserQueryModel?>;
 }

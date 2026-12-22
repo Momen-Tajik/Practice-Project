@@ -3,8 +3,7 @@ using MediatR;
 
 namespace Clean_arch.Query.Users.GetByEmail;
 
-public class GetUserByEmailQueryHandler
-    : IRequestHandler<GetUserByEmailQuery, UserQueryModel?>
+public class GetUserByEmailQueryHandler : IRequestHandler<GetUserByEmailQuery, UserQueryModel?>
 {
     private readonly IUserQueryRepository _readRepository;
 
@@ -14,12 +13,8 @@ public class GetUserByEmailQueryHandler
         _readRepository = readRepository;
     }
 
-    public async Task<UserQueryModel?> Handle(
-        GetUserByEmailQuery request,
-        CancellationToken cancellationToken)
+    public async Task<UserQueryModel?> Handle(GetUserByEmailQuery request,CancellationToken cancellationToken)
     {
-        return await _readRepository.GetByEmailAsync(
-            request.email
-        );
+        return await _readRepository.GetByEmailAsync(request.Email);
     }
 }

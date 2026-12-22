@@ -31,16 +31,12 @@ namespace Clean_arch.Api.Controllers
 
 
         [HttpPost("Login")]
-        public async Task<IActionResult> Login(
-            [FromQuery] string email,
-            [FromQuery] string phoneNumber)
+        public async Task<IActionResult> Login([FromQuery] string email,[FromQuery] string phoneNumber)
         {
-            var user = await _mediator.Send(
-                new GetUserByEmailQuery(email)
-            );
+            var user = await _mediator.Send(new GetUserByEmailQuery(email));
 
             if (user == null)
-                return Unauthorized("User not found.");
+                return Unauthorized("user not found.");
 
             if (user.PhoneNumber != phoneNumber)
                 return Unauthorized("Invalid credentials.");
@@ -74,12 +70,7 @@ namespace Clean_arch.Api.Controllers
 
             var tokenString = new JwtSecurityTokenHandler().WriteToken(token);
 
-            return Ok(new
-            {
-                AccessToken = tokenString,
-                TokenType = "Bearer",
-                ExpiresIn = expireMinutes * 60
-            });
+            return Ok(tokenString);
         }
 
     }
