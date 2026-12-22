@@ -8,9 +8,10 @@ using System.IdentityModel.Tokens.Jwt;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
 
-namespace Clean_arch.Api.Controllers
+namespace Clean_arch.Api.Controllers.V1
 {
-    [Route("api/[controller]")]
+    [Route("v{version:ApiVersion}/[controller]")]
+    [ApiVersion("1.0", Deprecated = true)]
     [ApiController]
     public class AuthController : ControllerBase
     {
@@ -23,15 +24,15 @@ namespace Clean_arch.Api.Controllers
         }
 
         [HttpPost("Register")]
-        public async Task <IActionResult> RegisterUser(RegisterUserCommand command)
+        public async Task<IActionResult> RegisterUser(RegisterUserCommand command)
         {
             var result = await _mediator.Send(command);
-            return Created("",result);
+            return Created("", result);
         }
 
 
         [HttpPost("Login")]
-        public async Task<IActionResult> Login([FromQuery] string email,[FromQuery] string phoneNumber)
+        public async Task<IActionResult> Login([FromQuery] string email, [FromQuery] string phoneNumber)
         {
             var user = await _mediator.Send(new GetUserByEmailQuery(email));
 
@@ -53,7 +54,7 @@ namespace Clean_arch.Api.Controllers
 
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["JwtConfig:SignInKey"]!));
 
-            var credentials = new SigningCredentials(key,SecurityAlgorithms.HmacSha256
+            var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256
             );
 
             var expireMinutes = _configuration.GetValue<int>(

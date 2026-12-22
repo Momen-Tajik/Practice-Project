@@ -10,14 +10,15 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Clean_arch.Api.Controllers
+namespace Clean_arch.Api.Controllers.V1
 {
-    [Route("[controller]")]
+    [Route("v{version:ApiVersion}/[controller]")]
+    [ApiVersion("1.0")]
     [ApiController]
     public class ProductController : ControllerBase
     {
-        private readonly IMediator _mediator;
-        private readonly IMapper _mapper;
+        protected readonly IMediator _mediator;
+        protected readonly IMapper _mapper;
         public ProductController(IMediator mediator, IMapper mapper)
         {
             _mediator = mediator;
@@ -25,11 +26,17 @@ namespace Clean_arch.Api.Controllers
         }
 
         [HttpGet]
-        [Authorize]
-        public async Task<List<ProductViewModel>> GetProducts()
+        //[Authorize]
+        [HttpGet]
+        public virtual async Task<IActionResult> GetProducts()
         {
             var products = await _mediator.Send(new GetProductListQuery());
-            return _mapper.Map <List<ProductViewModel>>(products).AddLinks();    
+
+            var result = _mapper
+                .Map<List<ProductViewModel>>(products)
+                .AddLinks();
+
+            return Ok(result);
         }
 
         [HttpGet("{id}")]
@@ -42,11 +49,11 @@ namespace Clean_arch.Api.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> CreatProduct(CreateProductCommand command) 
+        public async Task<IActionResult> CreatProduct(CreateProductCommand command)
         {
             var result = await _mediator.Send(command);
-            var url = Url.Action(nameof(GetProductById),"Product" , new { id = result },Request.Scheme);
-            return Created(url,result);
+            var url = Url.Action(nameof(GetProductById), "Product", new { id = result }, Request.Scheme);
+            return Created(url, result);
         }
 
         [HttpPut]
